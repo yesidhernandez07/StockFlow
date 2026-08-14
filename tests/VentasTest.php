@@ -2,10 +2,15 @@
 
 use PHPUnit\Framework\TestCase;
 
-define('BASEPATH', true);
+if (!defined('BASEPATH')) {
+    define('BASEPATH', true);
+}
 
-class CI_Controller
-{
+if (!class_exists('CI_Controller')) {
+    class CI_Controller
+    {
+        public $db;
+    }
 }
 
 require_once __DIR__ . '/../application/controllers/Ventas.php';
