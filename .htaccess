@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+    Options -MultiViews
+    DirectoryIndex index.php
+
+    # Activa URLs limpias dentro de http://localhost/stockflow/.
+    RewriteEngine On
+    RewriteBase /stockflow/
+
+    # Si alguien entra con index.php visible, lo manda a la URL limpia.
+    # Usamos 302 en desarrollo para que el navegador no guarde redirecciones viejas.
+    RewriteCond %{THE_REQUEST} \s/+stockflow/index\.php[/?\s] [NC]
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteRule ^index\.php/?(.*)$ /stockflow/$1 [R=302,L,NE]
+
+    # Si existe un archivo o carpeta real, Apache lo sirve normal.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Todo lo demas se manda a CodeIgniter sin mostrar index.php en la URL.
+    RewriteRule ^(.*)$ index.php/$1 [L,QSA]
+</IfModule>
