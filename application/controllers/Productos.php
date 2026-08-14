@@ -166,7 +166,7 @@ class Productos extends CI_Controller {
         return $ok ? (int) $this->db->insert_id() : 0;
     }
 
-    private function validar_producto($data) {
+    public function validar_producto($data) {
         if ($data['id_empresa'] <= 0) {
             return 'Sesion invalida. Inicia sesion nuevamente.';
         }

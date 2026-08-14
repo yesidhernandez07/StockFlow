@@ -318,7 +318,7 @@ class Ventas extends CI_Controller {
         return $mensaje;
     }
 
-    private function normalizar_total(&$venta, $detalles) {
+    public function normalizar_total(&$venta, $detalles) {
         // Corrige la visualizacion si una venta antigua quedo con total en cero.
         if (!$venta || (float) $venta->total > 0) {
             return;
